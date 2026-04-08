@@ -1,0 +1,40 @@
+# Copyright (c) Meta Platforms, Inc. and affiliates.
+# All rights reserved.
+#
+# This source code is licensed under the BSD-style license found in the
+# LICENSE file in the root directory of this source tree.
+
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openenv-blinkit_ads_env"
+version = "1.0.0"
+description = "Quick Commerce Sponsored Ads Optimizer — Simulates Blinkit's ad auction for D2C brands to learn efficient bidding strategies"
+requires-python = ">=3.10"
+dependencies = [
+    # Core OpenEnv runtime (provides FastAPI server + HTTP client types)
+    # install from github
+    # "openenv-core[core] @ git+https://github.com/meta-pytorch/OpenEnv.git",
+    "openenv-core[core]>=0.2.2",
+    # Inference agent (baseline script)
+    "openai>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=4.0.0",
+]
+
+[project.scripts]
+# Server entry point: uv run --project . server  OR  python -m blinkit_ads_env.server.app
+server = "blinkit_ads_env.server.app:main"
+# Baseline agent: uv run --project . inference
+inference = "blinkit_ads_env.inference:main"
+
+[tool.setuptools]
+include-package-data = true
+packages = ["blinkit_ads_env", "blinkit_ads_env.server"]
+package-dir = { "blinkit_ads_env" = ".", "blinkit_ads_env.server" = "server" }

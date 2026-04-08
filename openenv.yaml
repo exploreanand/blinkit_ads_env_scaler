@@ -1,0 +1,9 @@
+spec_version: 1
+name: blinkit_ads_env
+version: "1.0.0"
+description: "Quick Commerce Sponsored Ads Optimizer — Simulates Blinkit's ad auction for D2C brands to learn efficient bidding strategies"
+type: space
+runtime: fastapi
+app: server.app:app
+port: 7860
+
