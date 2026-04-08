@@ -37,9 +37,9 @@ from blinkit_ads_env.server.blinkit_ads_env_environment import (
 
 # ── Configuration ──────────────────────────────────────────────────────────────
 
-API_BASE_URL = os.environ.get("API_BASE_URL", "https://api.openai.com/v1")
-MODEL_NAME   = os.environ.get("MODEL_NAME",   "gpt-4o-mini")
-HF_TOKEN     = os.environ.get("HF_TOKEN")
+API_BASE_URL = os.getenv("API_BASE_URL") or "https://router.huggingface.co/v1"
+MODEL_NAME   = os.getenv("MODEL_NAME")   or "Qwen/Qwen2.5-72B-Instruct"
+HF_TOKEN     = os.getenv("HF_TOKEN")
 
 # Keep only the last N user+assistant turns in the context window.
 # Prevents token overflow on long episodes (up to 400 steps in "hard").
