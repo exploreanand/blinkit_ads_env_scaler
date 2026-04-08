@@ -231,9 +231,9 @@ class Competitor:
 # ── Grader ─────────────────────────────────────────────────────────────────────
 
 def grade_episode(state: AdState, config: dict) -> float:
-    """Score an episode from 0.0 to 1.0."""
+    """Score an episode strictly between 0 and 1 (exclusive)."""
     if state.total_spend <= 0:
-        return 0.0
+        return 0.001
 
     roas = state.total_revenue / state.total_spend
     optimal_roas = config["optimal_roas"]
@@ -248,7 +248,8 @@ def grade_episode(state: AdState, config: dict) -> float:
     budget_eff = state.budget_remaining / state.budget_total if state.budget_total > 0 else 0
     budget_score = budget_eff * 0.2
 
-    return round(min(roas_score + conv_score + budget_score, 1.0), 3)
+    score = round(roas_score + conv_score + budget_score, 3)
+    return max(0.001, min(score, 0.999))
 
 
 # ── Environment ────────────────────────────────────────────────────────────────
