@@ -20,9 +20,6 @@ An RL environment that simulates Blinkit's sponsored ad auction system. An AI ag
 to run ad campaigns efficiently — **when to bid, how much, and when to wait** — by interacting
 with a simulated marketplace modelled on real quick-commerce ad mechanics.
 
-Based on operational experience running a Makhana (fox nuts) D2C brand on Blinkit achieving
-2–4× ROAS in the FMCG space.
-
 ---
 
 ## What Makes This Environment Interesting
@@ -48,12 +45,6 @@ Based on operational experience running a Makhana (fox nuts) D2C brand on Blinki
 | `hard` | Small D2C | Evening snacks | 18–24h | ₹2,000 | 2.0× | 400 |
 | `medium_brand` | Medium brand | Morning cereals | 06–13h | ₹15,000 | 3.5× | 300 |
 | `large_brand` | Large brand | Morning cereals | 06–13h | ₹50,000 | 4.0× | 400 |
-
-The **hard** task includes "Roasted Makhana" — a high-traffic keyword with near-zero conversion.
-Agents must detect it via `max_bid_for_ltv < 200` and pause the campaign.
-
-The **medium_brand** and **large_brand** tasks use the `morning_cereals` category profile —
-traffic and conversion peak at 7–9 AM, not in the evening.
 
 ---
 
